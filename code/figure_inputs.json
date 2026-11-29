@@ -277,7 +277,7 @@
       {
         "id": "A",
         "label": "השלמת הדוח המכין",
-        "duration": 30,
+        "duration": 2,
         "predecessors": []
       },
       {
