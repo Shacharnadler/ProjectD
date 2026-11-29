@@ -83,7 +83,9 @@
 \fancyhf{}
 
 \fancyhead[R]{%
-  \small דוח מכין: תמיכה בהחלטות ועדת רכש
+  \makebox[\headwidth][r]{%
+    \texthebrew{\small דוח מכין: תמיכה בהחלטות ועדת רכש}%
+  }%
 }
 
 \fancyfoot[C]{\thepage}
