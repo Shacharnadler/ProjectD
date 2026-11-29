@@ -12,6 +12,10 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Patch
 from matplotlib.font_manager import FontProperties, fontManager
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont, features
+from bidi.algorithm import get_display
+from matplotlib.offsetbox import AnnotationBbox, OffsetImage
+
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = json.loads(Path(__file__).with_name('figure_inputs.json').read_text())
@@ -30,8 +34,8 @@ def save(fig, relative, **kw):
     plt.close(fig)
 
 def heb(text):
-    # Labels passed here contain Hebrew only; Latin IDs are drawn separately.
-    return text[::-1]
+    # Convert logical RTL text into visual order for Matplotlib text objects.
+    return get_display(text, base_dir="R")
 
 def market():
     rows = INPUTS['market']['values']
@@ -115,6 +119,42 @@ def critical_path(tasks):
         assert t['TF']>=0 and t['LF']-t['EF']==t['TF']
     return [by_id[t['id']] for t in tasks],end
 
+def rtl_image(text, size=17, color='#222222'):
+    """Render Hebrew: RAQM when available; python-bidi + BASIC otherwise."""
+    raqm = features.check('raqm')
+    if raqm:
+        font = ImageFont.truetype(str(FONT), size=size,
+                                  layout_engine=ImageFont.Layout.RAQM)
+        visual_text = text
+        kwargs = {'direction': 'rtl'}
+    else:
+        # Pillow builds without libraqm cannot shape logical RTL text.
+        # python-bidi supplies Unicode's visual display order instead.
+        font = ImageFont.truetype(str(FONT), size=size,
+                                  layout_engine=ImageFont.Layout.BASIC)
+        visual_text = get_display(text, base_dir='R')
+        kwargs = {}
+    scratch = Image.new('RGBA', (2, 2), (255, 255, 255, 0))
+    painter = ImageDraw.Draw(scratch)
+    bounds = painter.textbbox((0, 0), visual_text, font=font, **kwargs)
+    w, h = bounds[2] - bounds[0], bounds[3] - bounds[1]
+    output = Image.new('RGBA', (w + 8, h + 8), (255, 255, 255, 0))
+    painter = ImageDraw.Draw(output)
+    painter.text((4 - bounds[0], 4 - bounds[1]), visual_text,
+                 font=font, fill=color, **kwargs)
+    return np.asarray(output)
+
+
+def rtl_at(ax, x, y, text, *, size=17, xycoords='data',
+           align=(0, .5), offset=(0, 0)):
+    box = AnnotationBbox(OffsetImage(rtl_image(text, size=size), zoom=1),
+                         (x, y), xycoords=xycoords, xybox=offset,
+                         boxcoords='offset points', box_alignment=align,
+                         frameon=False, pad=0)
+    ax.add_artist(box)
+    return box
+
+
 def gantt():
     tasks,end=critical_path(INPUTS['schedule']['tasks'])
     fig,ax=plt.subplots(figsize=(10.1,6.8))
@@ -127,16 +167,37 @@ def gantt():
         ax.text(t['ES']+t['duration']/2,i,t['id'],ha='center',va='center',color='white',fontweight='bold')
         if t['id'] in ('A','D','E','J','K'):
             ax.plot(t['EF'],i,'D',color=NAVY,markersize=5,clip_on=False)
-    ax.set_yticks(range(len(tasks)),[heb(t['label']) for t in tasks],fontproperties=HEB)
-    ax.invert_yaxis();ax.yaxis.tick_right();ax.tick_params(axis='y',length=0,pad=12)
-    ax.set_xticks(range(end+1));ax.set_xlim(0,end+.4)
-    ax.set_xlabel(heb('שבועות מתחילת הפרויקט'),fontproperties=HEB,labelpad=9)
+    ax.set_yticks(range(len(tasks)))
+    ax.set_yticklabels([])
+    ax.invert_yaxis();ax.yaxis.tick_right();ax.tick_params(axis='y',length=0)
+    for i, task in enumerate(tasks):
+        rtl_at(ax, 1.0, i, task['label'], size=16,
+               xycoords=ax.get_yaxis_transform(), offset=(10, 0))
+    # Keep weekly ticks for short schedules, but avoid overlapping labels
+    # when planning assumptions create long schedules (e.g. 50-week task).
+    tick_steps = (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000)
+    step = next((s for s in tick_steps if end / s <= 25),
+                10 ** (len(str(int(end))) - 1))
+    ticks = list(range(0, int(end) + 1, step))
+    if end - ticks[-1] >= step / 2:
+        ticks.append(end)
+    ax.set_xticks(ticks)
+    ax.set_xlim(0, end + max(.4, step * .05))
+    rtl_at(ax, .5, -.105, 'שבועות מתחילת הפרויקט', size=17,
+           xycoords='axes fraction', align=(.5, .5))
     ax.xaxis.grid(True,color='#dfe5e8',linewidth=.6);ax.set_axisbelow(True)
-    handles=[Patch(facecolor=RED,label=heb('נתיב קריטי')),
-             Patch(facecolor=TEAL,label=heb('משימה עם מרווח')),
-             Patch(facecolor='#ecf0f2',edgecolor='#a2afb9',hatch='////',label=heb('מרווח כולל'))]
-    ax.legend(handles=handles,loc='upper left',bbox_to_anchor=(0,1.11),ncol=3,
-              prop=FontProperties(fname=str(FONT),size=10),frameon=False)
+    # A manual legend avoids matplotlib's lack of full Unicode RTL layout.
+    for xfrac, label, col, hatched in (
+            (.02, 'נתיב קריטי', RED, False),
+            (.30, 'משימה עם מרווח', TEAL, False),
+            (.69, 'מרווח כולל', '#ecf0f2', True)):
+        ax.add_patch(plt.Rectangle((xfrac, 1.075), .06, .023,
+                     transform=ax.transAxes, facecolor=col,
+                     edgecolor='#a2afb9' if hatched else col,
+                     hatch='////' if hatched else None,
+                     clip_on=False))
+        rtl_at(ax, xfrac+.068, 1.086, label, size=14,
+               xycoords='axes fraction')
     fig.subplots_adjust(left=.04,right=.70,top=.88,bottom=.13)
     save(fig,'chapters/07_work_plan/figures/gantt.pdf',bbox_inches='tight',pad_inches=.12)
     rows=[r'\begin{table}[H]\centering\small',
