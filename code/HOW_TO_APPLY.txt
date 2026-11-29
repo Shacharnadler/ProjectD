@@ -1,4 +1,0 @@
-Merge these files into the existing project's code/ directory.
-Do not delete or replace the existing figure_inputs.json, generate_market_pricing.py, profile_data.py, or requirements.txt.
-Install RTL dependencies: python -m pip install -r requirements-rtl.txt
-Run: python generate_figures.py
