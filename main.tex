@@ -1,0 +1,43 @@
+% !TeX program = xelatex
+% Overleaf: main document = main.tex; compiler = XeLaTeX.
+% Canonical full report. Chapter text is stored only in chapters/*/chapter.tex.
+\documentclass{procurement}
+% Project-specific text. Layout is defined only in procurement.cls.
+\newcommand{\Institution}{אוניברסיטת בר-אילן\\המחלקה לניהול - מסלול ניהול טכנולוגיות}
+\newcommand{\ReportTitle}{מערכת תומכת החלטה\\לבחירת הצעות\\בוועדות רכש}
+\newcommand{\ReportSubtitle}{השפעת שילוב סיכון במודל רב-קריטריוני\\ויציבות הדירוג לשינוי במשקולות ובנתונים}
+\newcommand{\ReportType}{דוח מכין}
+\newcommand{\StudentNames}{שמות המגישים: שחר נדלר, ליאל אוסי ולילך טל}
+\newcommand{\CourseName}{סמינריון מחקרי בניהול טכנולוגיות \en{(5523001)}}
+\newcommand{\Lecturer}{מרצה: ד״ר יורם סגל}
+\newcommand{\ReportDate}{25 בנובמבר 2026}
+\newcommand{\ReportCopyright}{© זכויות התוכן המקורי למגישי העבודה; המקורות מצוטטים בנפרד.}
+\begin{document}
+\ReportTitlePage
+\pagenumbering{roman}
+\begingroup\small\setstretch{0.93}\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\input{chapters/00_abstract/chapter.tex}
+\listoffigures
+\listoftables
+\clearpage\pagenumbering{arabic}
+\input{chapters/01_introduction/chapter.tex}
+\input{chapters/02_problem_objectives/chapter.tex}
+\input{chapters/03_literature_review/chapter.tex}
+\graphicspath{{chapters/04_market_research/figures/}}
+\input{chapters/04_market_research/chapter.tex}
+\input{chapters/05_alternatives/chapter.tex}
+\graphicspath{{chapters/06_solution_data_method/figures/}}
+\input{chapters/06_solution_data_method/chapter.tex}
+\input{chapters/07_work_plan/chapter.tex}
+\input{chapters/08_risks/chapter.tex}
+\input{chapters/09_conclusion/chapter.tex}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{רשימת מקורות}
+\begingroup\small\setstretch{1.0}
+\bibliographystyle{procurement}
+\bibliography{references}
+\endgroup
+\appendix
+\input{chapters/10_appendix/chapter.tex}
+\end{document}

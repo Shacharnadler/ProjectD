@@ -1,0 +1,422 @@
+{
+  "market": {
+    "source": "https://www.grandviewresearch.com/industry-analysis/procurement-software-market-report",
+    "accessed": "2026-11-21",
+    "values": [
+      {
+        "year": 2025,
+        "status": "Estimate",
+        "usd_billions": 10.1
+      },
+      {
+        "year": 2026,
+        "status": "Estimate",
+        "usd_billions": 10.9
+      },
+      {
+        "year": 2033,
+        "status": "Forecast",
+        "usd_billions": 21.3
+      }
+    ]
+  },
+  "data_profile": {
+    "sha256": "dcd2fee59955cea657259fedaf14b585b7e950c703b25e8f031459139f833115",
+    "rows": 75000,
+    "columns": 72,
+    "committees": 2404,
+    "items": 22556,
+    "suppliers": 57,
+    "names": 57,
+    "parts": 19476,
+    "date_min": "2019-01-01 00:00:00",
+    "date_max": "2026-10-25 00:00:00",
+    "decisions": {
+      "Lost": 40231,
+      "Won": 21158,
+      "Disqualified": 8741,
+      "Deferred": 2617,
+      "Withdrawn": 2253
+    },
+    "types": {
+      "Open tender": 29501,
+      "Restricted tender": 24393,
+      "Framework renewal": 11083,
+      "Price negotiation committee": 7820,
+      "Single source exception": 2203
+    },
+    "families": {
+      "Fastener": 8426,
+      "Connector": 8173,
+      "Integrated circuit": 5608,
+      "Seal / O-ring": 5242,
+      "Capacitor": 5005,
+      "Hydraulic fitting": 4948,
+      "Resistor": 4742,
+      "Clamp": 2915,
+      "Terminal / lug": 2746,
+      "Sensor": 2547,
+      "Switch": 2444,
+      "Wire & cable": 2414,
+      "Relay": 2160,
+      "Bearing": 2111,
+      "Motor / actuator (small)": 1825,
+      "Valve": 1810,
+      "DC-DC converter": 1598,
+      "EMI filter": 1522,
+      "Circuit breaker": 1478,
+      "Display / indicator": 1455,
+      "Antenna": 1293,
+      "Adhesive / sealant": 1122,
+      "Heat shrink / sleeving": 1031,
+      "Battery": 871,
+      "Paint / coating": 838,
+      "Lubricant / fluid": 676
+    },
+    "missing": {
+      "Committee_No": 0,
+      "Committee_Date": 0,
+      "Committee_Type": 0,
+      "Committee_Chair": 0,
+      "Members_Present": 0,
+      "Quorum_Met": 0,
+      "Tender_No": 0,
+      "RFQ_Issue_Date": 0,
+      "Bid_Deadline": 0,
+      "Budget_Line": 0,
+      "Program": 0,
+      "PNs_In_Committee": 0,
+      "Item_Seq": 0,
+      "Part_ID": 0,
+      "Internal_PN": 0,
+      "Description": 0,
+      "Part_Family": 0,
+      "Criticality": 0,
+      "Required_Qty": 0,
+      "UoM": 0,
+      "Estimated_Unit_Price_USD": 0,
+      "Estimated_Total_USD": 0,
+      "Bids_For_Item": 0,
+      "Bid_No": 0,
+      "Bid_Date": 0,
+      "Supplier_Name": 0,
+      "Supplier_Code": 0,
+      "Supplier_Country": 0,
+      "Supplier_Region": 0,
+      "Supplier_HQ_City": 0,
+      "Supplier_HQ_Address": 65110,
+      "Supplier_Website": 0,
+      "Supplier_Ticker": 16326,
+      "Supplier_Ownership": 0,
+      "Supplier_Parent": 62856,
+      "Supplier_Segment": 0,
+      "Supplier_Approval_Status": 0,
+      "Supplier_Customer_Since": 0,
+      "Supplier_OTD_Pct_12M": 0,
+      "Supplier_Quality_PPM": 0,
+      "Supplier_Financial_Risk": 0,
+      "Supplier_Prior_Awards": 0,
+      "Offered_Unit_Price": 0,
+      "Offer_Currency": 0,
+      "FX_to_USD": 0,
+      "Offered_Unit_Price_USD": 0,
+      "Offered_Total_USD": 0,
+      "Price_vs_Estimate_Pct": 0,
+      "Offered_Qty": 0,
+      "Lead_Time_Weeks": 0,
+      "Warranty_Months": 0,
+      "Payment_Terms": 0,
+      "Incoterms": 0,
+      "Quote_Validity_Days": 0,
+      "Offset_Commitment_Pct": 0,
+      "Local_Content_Pct": 0,
+      "Alternate_PN_Offered": 0,
+      "Technical_Compliant": 0,
+      "Non_Compliance_Reason": 66259,
+      "Technical_Score": 0,
+      "Commercial_Score": 0,
+      "Delivery_Score": 0,
+      "Weighted_Score": 0,
+      "Rank": 10994,
+      "Decision": 0,
+      "Decision_Reason": 0,
+      "Awarded_Qty": 53842,
+      "Awarded_Value_USD": 53842,
+      "Savings_vs_Estimate_USD": 53842,
+      "Negotiation_Rounds": 0,
+      "Protocol_Signed_Date": 0,
+      "PO_Issued": 53842
+    },
+    "duplicates_bid": 0,
+    "bids_per_item": {
+      "1": 2203,
+      "2": 5699,
+      "3": 5592,
+      "4": 4381,
+      "5": 2135,
+      "6": 1398,
+      "7": 1148
+    },
+    "incomplete_items": 1,
+    "incomplete_committees": 1,
+    "no_quorum_rows": 10640,
+    "approval": {
+      "Approved": 55320,
+      "New - in onboarding": 12379,
+      "Conditional": 7301
+    },
+    "numeric": {
+      "Offered_Unit_Price_USD": {
+        "count": 75000.0,
+        "mean": 652.6653346666666,
+        "std": 2426.3661077597217,
+        "min": 0.01,
+        "25%": 3.16,
+        "50%": 28.69,
+        "75%": 205.3875,
+        "max": 44849.47
+      },
+      "Lead_Time_Weeks": {
+        "count": 75000.0,
+        "mean": 8.52376,
+        "std": 7.265873154771973,
+        "min": 1.0,
+        "25%": 4.0,
+        "50%": 7.0,
+        "75%": 10.0,
+        "max": 137.0
+      },
+      "Technical_Score": {
+        "count": 75000.0,
+        "mean": 74.29542666666667,
+        "std": 17.00366954753189,
+        "min": 20.0,
+        "25%": 65.0,
+        "50%": 76.0,
+        "75%": 87.0,
+        "max": 98.0
+      },
+      "Weighted_Score": {
+        "count": 75000.0,
+        "mean": 70.826332,
+        "std": 30.369350897334442,
+        "min": 0.0,
+        "25%": 72.3,
+        "50%": 82.0,
+        "75%": 88.3,
+        "max": 99.1
+      },
+      "Supplier_Financial_Risk": {
+        "count": 75000.0,
+        "mean": 52.59302666666667,
+        "std": 23.643682165757802,
+        "min": 10.0,
+        "25%": 31.0,
+        "50%": 57.0,
+        "75%": 75.0,
+        "max": 85.0
+      },
+      "Supplier_OTD_Pct_12M": {
+        "count": 75000.0,
+        "mean": 85.93236,
+        "std": 6.690023376832881,
+        "min": 72.7,
+        "25%": 81.5,
+        "50%": 87.7,
+        "75%": 90.9,
+        "max": 98.7
+      }
+    },
+    "weighted_max_error": 54.050000000000004,
+    "weighted_error_over_0051": 10994,
+    "winners": 21158,
+    "won_not_compliant": 0,
+    "won_not_rank1": 0,
+    "won_suspended": 0,
+    "win_by_status": {
+      "Approved": 15545,
+      "New - in onboarding": 3483,
+      "Conditional": 2130
+    },
+    "won_no_quorum": 3016,
+    "year_rows": {
+      "2019": 10186,
+      "2020": 8634,
+      "2021": 8829,
+      "2022": 10438,
+      "2023": 9165,
+      "2024": 9358,
+      "2025": 9700,
+      "2026": 8690
+    },
+    "multi_winner_items": 0,
+    "zero_winner_items": 1398,
+    "winner_lowest_compliant": 16625,
+    "compliant": 66259,
+    "short_quantity_rows": 3700,
+    "late_bid_rows": 0,
+    "expired_at_committee_rows": 14530,
+    "empty_columns": [],
+    "last_committee": "PC-2024-02404",
+    "last_item": 5,
+    "last_item_actual": 2,
+    "last_item_expected": 3,
+    "sum_awarded": 805034919.87,
+    "sum_savings": 93027185.27000001,
+    "item_bids_median": 3.0,
+    "item_bids_mean": 3.3250576343323286,
+    "single_bid_items": 2203,
+    "item_bids_min": 1,
+    "item_bids_max": 7,
+    "ranked_max_weighted_error": 0.05000000000001137,
+    "unranked_zero": true
+  },
+  "schedule": {
+    "basis": "Proposed 24-week schedule from project start to conference milestone; estimates, not confirmed calendar dates. Finish-to-start dependencies; parallel resources assumed.",
+    "tasks": [
+      {
+        "id": "A",
+        "label": "השלמת הדוח המכין",
+        "duration": 2,
+        "predecessors": []
+      },
+      {
+        "id": "B",
+        "label": "הרחבת ספרות ושוק",
+        "duration": 3,
+        "predecessors": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "label": "הכנת הנתונים והסיכון",
+        "duration": 4,
+        "predecessors": [
+          "A"
+        ]
+      },
+      {
+        "id": "D",
+        "label": "פרוטוקול ודוח התקדמות",
+        "duration": 3,
+        "predecessors": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "label": "אב טיפוס עובד",
+        "duration": 3,
+        "predecessors": [
+          "D"
+        ]
+      },
+      {
+        "id": "F",
+        "label": "מודל סיכון וספי מעבר",
+        "duration": 4,
+        "predecessors": [
+          "E"
+        ]
+      },
+      {
+        "id": "G",
+        "label": "מימוש מאמר הדגל",
+        "duration": 3,
+        "predecessors": [
+          "E"
+        ]
+      },
+      {
+        "id": "H",
+        "label": "ניסויי רגישות ובנצ׳מרק",
+        "duration": 4,
+        "predecessors": [
+          "F",
+          "G"
+        ]
+      },
+      {
+        "id": "I",
+        "label": "ממשק הסבר ותרחישים",
+        "duration": 5,
+        "predecessors": [
+          "E"
+        ]
+      },
+      {
+        "id": "J",
+        "label": "שילוב ואימות",
+        "duration": 2,
+        "predecessors": [
+          "H",
+          "I"
+        ]
+      },
+      {
+        "id": "K",
+        "label": "דוח מסכם והצגה בכנס",
+        "duration": 2,
+        "predecessors": [
+          "J"
+        ]
+      }
+    ]
+  },
+  "product_comparison": {
+    "sources": [
+      "https://www.tradogram.com/pricing",
+      "https://precoro.com/pricing"
+    ],
+    "accessed": "2026-11-21",
+    "features": [
+      "Purchase orders",
+      "Supplier management",
+      "Receiving",
+      "Contract repository",
+      "RFx",
+      "Budget control"
+    ],
+    "meaning": "Documented base-plan feature coverage; annual published entry subscription, not equivalent organization quotes or measured ranking quality.",
+    "plans": [
+      {
+        "name": "Tradogram Essentials",
+        "annual_usd": 950.4,
+        "coverage": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Precoro Core",
+        "annual_usd": 5988,
+        "coverage": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Precoro Automation",
+        "annual_usd": 11988,
+        "coverage": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}
