@@ -71,18 +71,6 @@ def data_profile():
     fig.tight_layout()
     save(fig, 'chapters/06_solution_data_method/figures/bids.pdf')
 
-def product_comparison():
-    plans=INPUTS['product_comparison']['plans']
-    fig,ax=plt.subplots(figsize=(7,3.6))
-    for p,col in zip(plans,[NAVY,TEAL,RED]):
-        value=100*sum(p['coverage'])/len(p['coverage'])
-        ax.scatter(p['annual_usd'],value,s=75,color=col,zorder=3)
-        ax.annotate(p['name'],(p['annual_usd'],value),xytext=(0,10),textcoords='offset points',ha='center',fontsize=9,color=col)
-    ax.set(xlim=(-900,13900),ylim=(0,115),xlabel='Published annual entry subscription (USD)',ylabel='Documented functional coverage (%)')
-    ax.set_xticks([0,3000,6000,9000,12000]);ax.set_yticks([0,20,40,60,80,100])
-    ax.grid(True,color='#e1e7e9',linewidth=.6);ax.set_axisbelow(True)
-    fig.tight_layout()
-    save(fig,'chapters/04_market_research/figures/product_comparison.pdf')
 
 def architecture():
     fig, ax = plt.subplots(figsize=(8.2, 5.2))
@@ -162,5 +150,5 @@ def gantt():
     print('CPM duration:',end,'; critical tasks:',','.join(t['id'] for t in tasks if t['TF']==0))
 
 if __name__=='__main__':
-    market();product_comparison();data_profile();architecture();gantt()
-    print('Rebuilt six figures and one CPM table.')
+    market();data_profile();architecture();gantt()
+    print('Rebuilt five figures and one CPM table.')

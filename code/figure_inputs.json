@@ -364,59 +364,5 @@
         ]
       }
     ]
-  },
-  "product_comparison": {
-    "sources": [
-      "https://www.tradogram.com/pricing",
-      "https://precoro.com/pricing"
-    ],
-    "accessed": "2026-11-21",
-    "features": [
-      "Purchase orders",
-      "Supplier management",
-      "Receiving",
-      "Contract repository",
-      "RFx",
-      "Budget control"
-    ],
-    "meaning": "Documented base-plan feature coverage; annual published entry subscription, not equivalent organization quotes or measured ranking quality.",
-    "plans": [
-      {
-        "name": "Tradogram Essentials",
-        "annual_usd": 950.4,
-        "coverage": [
-          1,
-          1,
-          0,
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "name": "Precoro Core",
-        "annual_usd": 5988,
-        "coverage": [
-          1,
-          1,
-          1,
-          1,
-          0,
-          0
-        ]
-      },
-      {
-        "name": "Precoro Automation",
-        "annual_usd": 11988,
-        "coverage": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ]
-      }
-    ]
   }
 }

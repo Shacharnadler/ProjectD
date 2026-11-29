@@ -13,7 +13,7 @@
 \newfontfamily\hebrewfontsf[Script=Hebrew,Path=fonts/]{LiberationSans-Regular.ttf}
 \newfontfamily\englishfont[Path=fonts/,BoldFont=LiberationSerif-Bold.ttf,ItalicFont=LiberationSerif-Italic.ttf]{LiberationSerif-Regular.ttf}
 \newfontfamily\englishfonttt[Path=fonts/]{DejaVuSansMono.ttf}
-\RequirePackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\RequirePackage[unicode,hidelinks]{hyperref}
 \RequirePackage{xurl}
 \urlstyle{same}
 \pdfstringdefDisableCommands{\def\textenglish#1{#1}\def\en#1{#1}}
