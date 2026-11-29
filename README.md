@@ -49,6 +49,63 @@ python generate_figures.py
 ```
 
 הסקריפט מייצר חמישה תרשימים בפורמט PDF בתיקיות `figures/` של הפרקים המתאימים.
+
+### עריכת נתוני התרשימים ותוכנית העבודה
+
+נתוני הקלט של התרשימים, לרבות הנתונים המשמשים ליצירת תרשים Gantt וטבלת CPM, נמצאים בקובץ `figure_inputs.json`.
+
+כדי לפתוח את הקובץ לעריכה ב-Windows CMD, יש להיכנס לתיקיית `code/` ולהריץ:
+
+```cmd
+notepad figure_inputs.json
+```
+
+ניתן לעדכן את הערכים בקובץ, לשמור את השינויים ולהפיק מחדש את התרשימים באמצעות:
+
+```cmd
+python generate_figures.py
+```
+
+חשוב לשמור על מבנה JSON תקין בעת עריכת הנתונים.
+
+### צפייה בדוח ובתרשימים
+
+הפקודות הבאות מיועדות להרצה מתוך תיקיית `code/` ב-Windows CMD.
+
+**פתיחת הדוח המלא:**
+
+```cmd
+start "" "..\Procurement_Final.pdf"
+```
+
+**פתיחת תרשים Gantt:**
+
+```cmd
+start "" "..\chapters\07_work_plan\figures\gantt.pdf"
+```
+
+**פתיחת תרשימי חקר השוק:**
+
+```cmd
+start "" "..\chapters\04_market_research\figures\market.pdf"
+start "" "..\chapters\04_market_research\figures\cost_performance.pdf"
+```
+
+**פתיחת תרשימי ניתוח ההצעות והארכיטקטורה:**
+
+```cmd
+start "" "..\chapters\06_solution_data_method\figures\bids.pdf"
+start "" "..\chapters\06_solution_data_method\figures\architecture.pdf"
+```
+
+**פתיחת כל חמשת התרשימים בפקודה אחת:**
+
+```cmd
+for %F in ("..\chapters\04_market_research\figures\*.pdf" "..\chapters\06_solution_data_method\figures\*.pdf" "..\chapters\07_work_plan\figures\*.pdf") do @if exist "%~F" start "" "%~fF"
+```
+
+פקודה זו פותחת את כל קובצי ה-PDF בתיקיות התרשימים הרלוונטיות באמצעות תוכנת ברירת המחדל של Windows. **יש להריץ אותה מתוך תיקיית `code/`**, ולא מתיקיית הפרויקט הראשית.
+
 ## פתיחת הפרויקט והפקת PDF
 
 ניתן לצפות בדוח ישירות באמצעות הקובץ `Procurement_Final.pdf`.
