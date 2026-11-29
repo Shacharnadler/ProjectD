@@ -33,18 +33,46 @@
 \setcounter{tocdepth}{1}
 
 
+
 \newcommand{\ReportTitlePage}{%
-\begin{titlepage}\centering
-\fbox{\begin{minipage}{0.88\textwidth}\centering\vspace{0.7cm}
-{\Large\Institution\par}\vspace{1.0cm}
-{\Huge\ReportTitle\par}\vspace{0.65cm}
-{\Large\ReportSubtitle\par}\vspace{0.6cm}
-{\LARGE\ReportType\par}\vspace{0.55cm}
-\vspace{2.2cm}
-\StudentNames\par\medskip\CourseName\par\Lecturer\par\ReportDate\par\vspace{0.7cm}
-{\small\ReportCopyright\par}\vspace{0.6cm}
-\end{minipage}}
-\end{titlepage}}
+\begin{titlepage}
+\centering
+\thispagestyle{empty}
+
+{\Large\Institution\par}
+\vspace{0.65cm}
+
+{\LARGE\bfseries\ReportTitle\par}
+\vspace{0.35cm}
+
+{\large\ReportSubtitle\par}
+\vspace{0.3cm}
+
+{\Large\bfseries\ReportType\par}
+\vspace{0.45cm}
+
+\IfFileExists{cover.png}{%
+  \includegraphics[width=0.63\textwidth,height=8cm,keepaspectratio]{cover.png}\par
+}{%
+  \vspace{1cm}
+}
+
+\vfill
+
+{\normalsize\StudentNames\par}
+\vspace{0.2cm}
+{\normalsize\StudentIDs\par}
+\vspace{0.2cm}
+{\normalsize\CourseName\par}
+{\normalsize\Lecturer\par}
+{\normalsize\ReportDate\par}
+
+\vspace{0.4cm}
+{\small\ReportCopyright\par}
+
+\end{titlepage}%
+}
+
 
 \gappto\captionshebrew{\renewcommand{\bibname}{רשימת מקורות}}
 
