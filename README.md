@@ -98,7 +98,7 @@ start "" "..\chapters\06_solution_data_method\figures\bids.pdf"
 start "" "..\chapters\06_solution_data_method\figures\architecture.pdf"
 ```
 
-**פתיחת כל חמשת התרשימים בפקודה אחת:**
+**פתיחת כל ששת התרשימים בפקודה אחת:**
 
 ```cmd
 for %F in ("..\chapters\04_market_research\figures\*.pdf" "..\chapters\06_solution_data_method\figures\*.pdf" "..\chapters\07_work_plan\figures\*.pdf") do @if exist "%~F" start "" "%~fF"
